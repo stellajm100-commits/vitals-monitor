@@ -1,0 +1,173 @@
+/* ---------- General ---------- */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: #eee;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #1b1b1b;
+  color: #eee;
+  cursor: pointer;
+}
+button:active { background: #333; }
+button.small { padding: 6px 12px; font-size: 0.95rem; }
+
+/* ---------- Menu and debrief screens ---------- */
+#menu, #debrief {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+h1 { margin: 0; font-size: 1.8rem; }
+.subtitle, .hint { margin: 0; color: #999; }
+
+.scenario-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.random { border-color: #a98bff; color: #cbb8ff; }
+
+.setting select {
+  font: inherit;
+  margin-left: 6px;
+  padding: 6px;
+  background: #1b1b1b;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+
+#event-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#event-log li { padding: 6px 0; border-bottom: 1px solid #222; }
+#event-log .time { color: #888; margin-right: 12px; }
+
+/* ---------- Monitor screen ---------- */
+#monitor {
+  height: 100vh;
+  height: 100dvh;           /* better on phones with a browser toolbar */
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: #111;
+  border-bottom: 1px solid #222;
+}
+.topbar-buttons { display: flex; gap: 8px; }
+#clock { font-variant-numeric: tabular-nums; }
+
+.display { flex: 1; display: flex; min-height: 0; }
+
+.waves { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.wave  { flex: 1; position: relative; min-height: 0; border-bottom: 1px solid #1a1a1a; }
+.wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wave-label { position: absolute; top: 4px; left: 8px; z-index: 1; font-size: 0.85rem; }
+
+.numbers {
+  width: clamp(150px, 28vw, 300px);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #222;
+}
+.box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #222;
+}
+.box-label { font-size: 0.85rem; }
+.box-value {
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.nibp-value { font-size: clamp(1.6rem, 5vw, 3.2rem); }
+.box-sub { font-size: 1rem; }
+
+/* monitor colors */
+.ecg-color   { color: #3dff6e; }
+.pleth-color { color: #3fd8ff; }
+.nibp-color  { color: #ff6b6b; }
+
+/* heart symbol pulses with each beat */
+#heart { display: inline-block; transition: transform 0.1s; }
+#heart.beat { transform: scale(1.5); }
+
+/* a box flashes red when its value is out of range */
+.box.alarm { animation: alarm 1s steps(1) infinite; }
+@keyframes alarm {
+  0%  { background: #7a0000; }
+  50% { background: transparent; }
+}
+
+/* bottom row of buttons */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: #111;
+  border-top: 1px solid #222;
+}
+.controls button { flex: 1 1 120px; padding: 10px; font-size: 1rem; }
+.med { border-color: #c9a400; color: #ffd84a; }
+
+/* pop-up confirmation message */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #ffd84a;
+  color: #000;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; }
+
+/* ---------- Phone held upright: numbers go under the waveforms ---------- */
+@media (orientation: portrait) {
+  .display { flex-direction: column; }
+  .waves { min-height: 45vh; }
+  .numbers { width: 100%; flex-direction: row; border-left: none; border-top: 1px solid #222; }
+  .box { border-bottom: none; border-right: 1px solid #222; }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>SAFE CS Vitals Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SCREEN 1: scenario menu ============ -->
+  <section id="menu" class="screen">
+    <h1>SAFE CS Vitals Monitor</h1>
+    <p class="subtitle">Choose a scenario to start</p>
+
+    <div class="scenario-buttons">
+      <button data-scenario="normal">Normal</button>
+      <button data-scenario="hypotension">Hypotension</button>
+      <button data-scenario="hypertension">Hypertension</button>
+      <button data-scenario="random" class="random">Random</button>
+    </div>
+
+    <label class="setting">NIBP cycles every
+      <select id="nibp-interval">
+        <option value="60" selected>1 min</option>
+        <option value="150">2.5 min</option>
+        <option value="300">5 min</option>
+      </select>
+    </label>
+
+    <p class="hint">Turn the device sideways and unmute it to hear the pulse beep.</p>
+  </section>
+
+  <!-- ============ SCREEN 2: the monitor ============ -->
+  <section id="monitor" class="screen" hidden>
+    <header class="topbar">
+      <span id="scenario-label"></span>
+      <span id="clock">00:00</span>
+      <span class="topbar-buttons">
+        <button id="mute-btn" class="small">🔊</button>
+        <button id="end-btn" class="small">End</button>
+      </span>
+    </header>
+
+    <main class="display">
+      <!-- waveforms (left) -->
+      <div class="waves">
+        <div class="wave">
+          <span class="wave-label ecg-color">II</span>
+          <canvas id="ecg-canvas"></canvas>
+        </div>
+        <div class="wave">
+          <span class="wave-label pleth-color">Pleth</span>
+          <canvas id="pleth-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- numbers (right) -->
+      <div class="numbers">
+        <div class="box ecg-color" id="hr-box">
+          <div class="box-label">HR <span id="heart">♥</span></div>
+          <div class="box-value" id="hr">--</div>
+        </div>
+        <div class="box pleth-color" id="spo2-box">
+          <div class="box-label">SpO₂ %</div>
+          <div class="box-value" id="spo2">--</div>
+        </div>
+        <div class="box nibp-color" id="nibp-box">
+          <div class="box-label">NIBP mmHg <span id="nibp-status"></span></div>
+          <div class="box-value nibp-value" id="nibp">--/--</div>
+          <div class="box-sub">MAP <span id="map">--</span></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- medication buttons are added here by script.js -->
+    <footer class="controls" id="controls">
+      <button id="cycle-btn">Cycle NIBP now</button>
+    </footer>
+
+    <div id="toast"></div>
+  </section>
+
+  <!-- ============ SCREEN 3: debrief ============ -->
+  <section id="debrief" class="screen" hidden>
+    <h1>Debrief</h1>
+    <p>Scenario: <strong id="debrief-scenario"></strong></p>
+    <ul id="event-log"></ul>
+    <button id="menu-btn">Back to menu</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
